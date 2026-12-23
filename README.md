@@ -76,7 +76,10 @@ Tohum 42; veri ayrımı önek bazında katmanlı rastgele ve deterministik (her 
 Sabit kişisel dosya yolu yoktur. GPU üzerinde cuDNN kaynaklı küçük sayısal farklar olabilir.
 
 ## Kaynak ve yapay zekâ beyanı
-Kod, Claude (Anthropic) yardımıyla yazılmış ve öğrenci tarafından Kaggle'da çalıştırılıp sonuçları doğrulanmıştır.
+Bu projenin büyük bölümünü yapay zekâ aracı Claude (Anthropic) hazırlamıştır: notebook kodları, deney tasarımı, hata analizi
+ve `hata_ornekleri.csv` içindeki `ogrenci_yorumu` sütununun taslakları, rapor metni ve bu README.
+Öğrenci notebook'ları Kaggle'da çalıştırmış, çıktıları ve tahmin görsellerini inceleyerek sonuçları kontrol etmiş ve hata yorumlarını onaylamıştır.
+
 Dış kaynaklar: torchvision RetinaNet, Hugging Face Transformers Deformable DETR, pycocotools.
 
 ## Demo

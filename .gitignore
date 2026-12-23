@@ -9,3 +9,5 @@ __pycache__/
 *.odgt
 tespit_test_*.json
 CrowdHuman*/
+.venv/
+calisma/

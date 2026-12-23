@@ -45,12 +45,31 @@ Hugging Face'teki kopyasından (`ShantyCam/crowdhuman`) otomatik indirir; ya da 
 Görüntüler lisans gereği bu depoda paylaşılmaz; ayrım `results/01_veri/ayrim_manifesti.csv` ile verilir.
 Hata örneklerinin görselleri de bu yüzden yoktur; `04_hata_analizi` onları yeniden üretir.
 
+## Kurulum
+**Kaggle (önerilen):** Ek kurulum gerekmez, paketler hazır gelir. Deneyler Python 3.13, PyTorch 2.11.0 + CUDA 13.0,
+torchvision 0.26.0, transformers 5.20.2, Linux ve Tesla T4 (14,6 GB) ile yapıldı; tam kayıt `experiments/*/ortam.json` içinde.
+
+**Yerel bilgisayar:**
+```bash
+git clone https://github.com/hamitsulucan2005190-web/kalabalikta-insan-tespiti.git
+cd kalabalikta-insan-tespiti
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r environment/requirements.txt jupyter
+```
+
+## Küçük örnekte çıkarım
+`demo/05_demo.ipynb` eğitilmiş üç modeli birkaç test fotoğrafında çalıştırır; eğitim gerekmez (adımlar aşağıda, *Demo* bölümünde).
+
 ## Çalıştırma (Kaggle)
 1. Notebook'u içe aktarın (*File → Import Notebook*), *Internet: On*.
 2. `01_veri_hazirlama` (GPU gerekmez) → `02_retinanet` (`DENEY="E1"`, sonra `"E3"`) → `03_deformable_detr` → `04_hata_analizi` (önceki çıktılar *Add Input* ile eklenir). GPU: P100 veya T4.
 3. *Save Version → Save & Run All*. Her notebook sonuçlarını `/kaggle/working` altına ve `*_sonuclar.zip` dosyasına yazar.
 
-Kod testi (GPU'suz, sahte küçük veriyle): `CH_SMOKE=1 CH_SOURCE=<klasör> jupyter nbconvert --execute ...`
+4. Eğitilmiş ağırlıkları yeniden ölçmek için (eğitimsiz) `02_retinanet` ilk hücresinde `SADECE_DEGERLENDIR = True` yapın ve
+   `en_iyi.pth` içeren notebook çıktısını *Add Input* ile ekleyin. `E1_v2` ve `E3_v2` sonuçları böyle üretildi.
+
+Kod testi (GPU'suz, CrowdHuman biçiminde küçük bir veri klasörüyle; 01, 02 ve 03 için):
+`CH_SMOKE=1 CH_SOURCE=<klasör> jupyter nbconvert --to notebook --execute notebooks/01_veri_hazirlama.ipynb --output-dir calisma`
 
 ## Tekrarlanabilirlik
 Tohum 42; veri ayrımı önek bazında katmanlı rastgele ve deterministik (her notebook ayrımın parmak izini yazdırır).

@@ -1,0 +1,9 @@
+{
+ "deney": "E2_maliyet",
+ "gecikme_ms_b1": 189.9,
+ "gpu_bellek_cikarim_MB": 1525,
+ "parametre_M": 40.07,
+ "aciklama": "batch=1, 100 görüntü, ±15.7 ms",
+ "ayrim": "test",
+ "cihaz": "Tesla T4"
+}

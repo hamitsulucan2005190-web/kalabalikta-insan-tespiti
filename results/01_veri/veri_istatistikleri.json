@@ -1,0 +1,59 @@
+{
+ "ayrim": {
+  "train": {
+   "goruntu": 14001,
+   "grup": 10,
+   "kisi": 317510,
+   "yok_say": 92728,
+   "parmak_izi": "482d32f8d1"
+  },
+  "val": {
+   "goruntu": 999,
+   "grup": 10,
+   "kisi": 22055,
+   "yok_say": 6490,
+   "parmak_izi": "0130af0bdc"
+  },
+  "test": {
+   "goruntu": 4370,
+   "grup": 10,
+   "kisi": 99481,
+   "yok_say": 28229,
+   "parmak_izi": "c0c70257a9"
+  },
+  "ayrim_surumu": "v2-onek-katmanli-rastgele",
+  "ortak_goruntu_train_val": 0
+ },
+ "istatistik": {
+  "train": {
+   "goruntu": 14001,
+   "kisi": 317510,
+   "kisi_goruntu_ort": 22.7,
+   "kisi_goruntu_medyan": 16.0,
+   "kisi_goruntu_max": 348,
+   "agir_ortulu_orani(vis<0.5)": 0.291,
+   "kucuk_orani(boy<50px)": 0.113,
+   "IoU>0.5_cift_goruntu_basi": 2.65
+  },
+  "val": {
+   "goruntu": 999,
+   "kisi": 22055,
+   "kisi_goruntu_ort": 22.1,
+   "kisi_goruntu_medyan": 15.0,
+   "kisi_goruntu_max": 377,
+   "agir_ortulu_orani(vis<0.5)": 0.28,
+   "kucuk_orani(boy<50px)": 0.122,
+   "IoU>0.5_cift_goruntu_basi": 2.59
+  },
+  "test": {
+   "goruntu": 4370,
+   "kisi": 99481,
+   "kisi_goruntu_ort": 22.8,
+   "kisi_goruntu_medyan": 16.0,
+   "kisi_goruntu_max": 310,
+   "agir_ortulu_orani(vis<0.5)": 0.294,
+   "kucuk_orani(boy<50px)": 0.105,
+   "IoU>0.5_cift_goruntu_basi": 2.7
+  }
+ }
+}

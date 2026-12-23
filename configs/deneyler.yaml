@@ -1,0 +1,26 @@
+# Tüm deneylerde ORTAK (kontrollü deney)
+ortak:
+  veri: CrowdHuman (annotation_train.odgt / annotation_val.odgt), tam-beden kutusu (fbox)
+  ayrim: {egitim: "resmi train - dogrulama", dogrulama: "resmi train den ~1000 goruntu; her ID onekinden (toplama partisi) payi kadar rastgele, tohum 42", test: "resmi val (4370 goruntu)"}
+  girdi_boyutu: {kisa_kenar: 640, uzun_kenar_max: 1066}
+  veri_artirma: yatay_cevirme_0.5
+  on_egitim: COCO 2017 (her iki model)
+  sinif: "COCO basi korunur, yalnizca 'person' egitilir"
+  epoch: 6
+  ogrenme_orani_takvimi: "500 adim isinma + kosinus"
+  model_secimi: "dogrulama mAP50'ye gore en iyi epoch"
+  esik_secimi: "NMS IoU / Soft-NMS sigma yalnizca dogrulamada secilir"
+  degerlendirme: "pycocotools, mAP50 (ana) ve mAP50-95, goruntu basina en fazla 300 tespit, yok-say bolgeleri iscrowd=1"
+  tohum: 42
+deneyler:
+  E1_temel:      {model: RetinaNet-R50-FPN-v2, optimizer: SGD, lr: 0.0025, batch: 4, yok_say_duyarli_kayip: false, son_islem: "klasik NMS 0.5"}
+  E2_alternatif: {model: Deformable-DETR-R50 (SenseTime/deformable-detr), optimizer: AdamW, lr: 1.0e-4, lr_omurga: 1.0e-5, batch: 2, son_islem: "yok (NMS'siz)"}
+  E3_onerilen:   {model: RetinaNet-R50-FPN-v2, optimizer: SGD, lr: 0.0025, batch: 4, yok_say_duyarli_kayip: true, son_islem: "Soft-NMS (sigma dogrulamada)"}
+ablasyonlar:
+  A1: "E3 agirliklari + Soft-NMS kaldirildi (klasik NMS 0.5)  -> Soft-NMS'in etkisi"
+  A2: "E1 agirliklari + Soft-NMS (yok-say-duyarli egitim yok) -> yok-say-duyarli egitimin etkisi"
+zorlu_kosul:
+  - "agir ortulme: gorunurluk < 0.5 olan insanlarda yakalama orani"
+  - "kucuk insan: kutu yuksekligi < 50 piksel"
+  - "cok kalabalik goruntuler: IoU>0.5 insan cifti sayisi yuksek olan test goruntuleri"
+# Not (19/12): Kaggle T4 (15 GB) bellek yetmedigi icin batch 8->4 (RetinaNet), 4->2 (DETR); ogrenme oranlari dogrusal olceklendi.

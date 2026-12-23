@@ -1,0 +1,12 @@
+# Kaggle GPU ortamında hazır gelen sürümler kullanıldı; kesin sürümler her deneyin
+# ortam.json dosyasında kayıtlıdır (Python, torch, CUDA, cuDNN, GPU modeli ve belleği).
+torch>=2.3
+torchvision>=0.18
+transformers>=4.40
+timm
+scipy
+pycocotools
+huggingface_hub
+numpy
+pillow
+matplotlib

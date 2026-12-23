@@ -1,0 +1,5 @@
+deney,model,aciklama,ayrim,nms,mAP50,mAP50_95,mAP75,AP_kucuk,AR300,parametre_M,gecikme_ms_b1,gpu_bellek_cikarim_MB,gpu_bellek_egitim_MB,egitim_dk,epoch,tohum,cihaz,zaman
+E1_temel,RetinaNet-R50-FPN-v2 (COCO),"Temel RetinaNet, klasik NMS 0.5 (standart ayar)",test,klasik 0.5,0.7836,0.4232,0.3867,0.2162,0.5153,38.2,,,,194.3,6,42,Tesla T4,2026-12-20 16:16
+E1_nms_ayarli,RetinaNet-R50-FPN-v2 (COCO),"Temel RetinaNet, NMS eşiği doğrulamada seçildi",test,klasik 0.5,0.7836,0.4232,0.3867,0.2162,0.5153,38.2,,,,194.3,6,42,Tesla T4,2026-12-20 16:20
+A2_E1+SoftNMS,RetinaNet-R50-FPN-v2 (COCO),"Ablasyon 2: yok-say-duyarlı eğitim YOK, Soft-NMS var",test,soft sigma=0.7,0.8168,0.4589,0.4455,0.2318,0.6073,38.2,,,,194.3,6,42,Tesla T4,2026-12-20 16:33
+E1_maliyet,,"batch=1, 100 görüntü, ±12.1 ms; Soft-NMS ek süresi 85.6 ms/görüntü (CPU)",test,,,,,,,38.2,130.9,300,,,,,Tesla T4,2026-12-20 16:34

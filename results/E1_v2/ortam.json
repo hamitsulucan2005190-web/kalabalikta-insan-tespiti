@@ -1,0 +1,14 @@
+{
+ "python": "3.13.16",
+ "isletim_sistemi": "Linux-6.18.55+-x86_64-with-glibc2.39",
+ "torch": "2.11.0+cu130",
+ "torchvision": "0.26.0+cu130",
+ "cuda": "13.0",
+ "cudnn": 92700,
+ "cpu_sayisi": 4,
+ "transformers": "5.20.2",
+ "pycocotools": "kurulu",
+ "gpu": "Tesla T4",
+ "gpu_bellek_GB": 14.6,
+ "gpu_sayisi": 2
+}
